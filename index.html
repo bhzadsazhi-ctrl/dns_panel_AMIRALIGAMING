@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل جامع استخراج آنلاین DNS</title>
+    <style>
+        body { font-family: Tahoma, Segoe UI, sans-serif; background: #0f172a; color: #f8fafc; padding: 15px; margin: 0; direction: rtl; }
+        .container { max-width: 650px; margin: auto; background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+        h1 { color: #3b82f6; text-align: center; font-size: 1.3rem; margin-bottom: 20px; }
+        .section-title { font-size: 1.05rem; font-weight: bold; color: #38bdf8; margin: 15px 0 10px 0; border-bottom: 1px solid #334155; padding-bottom: 5px; }
+        .dns-card { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .dns-title { font-weight: bold; color: #f1f5f9; display: block; }
+        .dns-ip { font-family: monospace; color: #94a3b8; font-size: 0.85rem; direction: ltr; text-align: right; }
+        button { background: #3b82f6; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2563eb; }
+        textarea { width: 100%; height: 90px; background: #0f172a; border: 1px solid #334155; color: #22c55e; font-family: monospace; direction: ltr; margin-top: 15px; border-radius: 6px; padding: 8px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>مولد و استخراج‌کننده آنلاین DNS گیمینگ و VIP</h1>
+    
+    <div class="section-title">دی‌ان‌اس‌های نسل ۴ (IPv4)</div>
+    
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Cloudflare (گیمینگ عمومی)</span>
+            <span class="dns-ip">1.1.1.1 | 1.0.0.1</span>
+        </div>
+        <button onclick="getDns('Cloudflare IPv4', '1.1.1.1', '1.0.0.1')">استخراج</button>
+    </div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Radar Game (اختصاصی گیم)</span>
+            <span class="dns-ip">10.202.10.10 | 10.202.10.11</span>
+        </div>
+        <button onclick="getDns('Radar Game', '10.202.10.10', '10.202.10.11')">استخراج</button>
+    </div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Electro (رفع تحریم / گیم)</span>
+            <span class="dns-ip">78.157.42.100 | 78.157.42.101</span>
+        </div>
+        <button onclick="getDns('Electro', '78.157.42.100', '78.157.42.101')">استخراج</button>
+    </div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Shecan (رفع تحریم)</span>
+            <span class="dns-ip">178.22.122.100 | 185.51.200.2</span>
+        </div>
+        <button onclick="getDns('Shecan', '178.22.122.100', '185.51.200.2')">استخراج</button>
+    </div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Google DNS</span>
+            <span class="dns-ip">8.8.8.8 | 8.8.4.4</span>
+        </div>
+        <button onclick="getDns('Google', '8.8.8.8', '8.8.4.4')">استخراج</button>
+    </div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">403 Online (رفع تحریم)</span>
+            <span class="dns-ip">10.202.10.202 | 10.202.10.102</span>
+        </div>
+        <button onclick="getDns('403 Online', '10.202.10.202', '10.202.10.102')">استخراج</button>
+    </div>
+
+    <div class="section-title">دی‌ان‌اس‌های نسل ۶ (IPv6)</div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Cloudflare IPv6</span>
+            <span class="dns-ip">2606:4700:4700::1111 | 2606:4700:4700::1001</span>
+        </div>
+        <button onclick="getDns('Cloudflare IPv6', '2606:4700:4700::1111', '2606:4700:4700::1001')">استخراج</button>
+    </div>
+
+    <div class="dns-card">
+        <div>
+            <span class="dns-title">Google IPv6</span>
+            <span class="dns-ip">2001:4860:4860::8888 | 2001:4860:4860::8844</span>
+        </div>
+        <button onclick="getDns('Google IPv6', '2001:4860:4860::8888', '2001:4860:4860::8844')">استخراج</button>
+    </div>
+
+    <textarea id="output" readonly placeholder="روی دکمه استخراج هر DNS کلیک کنید..."></textarea>
+    <button onclick="copyCode()" style="width:100%; margin-top:10px;">کپی کد خروجی</button>
+</div>
+
+<script>
+    function getDns(name, dns1, dns2) {
+        document.getElementById('output').value = `[DNS_CONFIG]\nNAME=${name}\nDNS1=${dns1}\nDNS2=${dns2}\nGENERATED_ONLINE=TRUE`;
+    }
+    function copyCode() {
+        const txt = document.getElementById('output');
+        if(!txt.value) return;
+        txt.select();
+        document.execCommand('copy');
+        alert('کد DNS کپی شد!');
+    }
+</script>
+</body>
+</html>
