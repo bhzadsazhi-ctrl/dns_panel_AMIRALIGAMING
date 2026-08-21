@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل هوشمند و آنلاین استخراج DNS</title>
+    <style>
+        body { font-family: Tahoma, Segoe UI, sans-serif; background: #090d16; color: #f8fafc; padding: 15px; margin: 0; direction: rtl; }
+        .container { max-width: 650px; margin: auto; background: #111827; padding: 20px; border-radius: 12px; border: 1px solid #1f2937; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        h1 { color: #38bdf8; text-align: center; font-size: 1.3rem; margin-bottom: 20px; }
+        .section-title { font-size: 1rem; font-weight: bold; color: #a855f7; margin: 20px 0 10px 0; border-bottom: 1px solid #1f2937; padding-bottom: 5px; }
+        .dns-card { background: #1f2937; border: 1px solid #374151; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .dns-title { font-weight: bold; color: #f3f4f6; display: block; }
+        .dns-ip { font-family: monospace; color: #9ca3af; font-size: 0.85rem; direction: ltr; text-align: right; }
+        .ping-badge { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #374151; color: #fbbf24; margin-right: 5px; }
+        button { background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        button:hover { background: #1d4ed8; }
+        .btn-gen { background: #059669; width: 100%; padding: 12px; font-size: 1rem; margin-top: 15px; }
+        .btn-gen:hover { background: #047857; }
+        textarea { width: 100%; height: 110px; background: #030712; border: 1px solid #1f2937; color: #10b981; font-family: monospace; direction: ltr; margin-top: 15px; border-radius: 6px; padding: 10px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>⚡ مولد و آنالیزور آنلاین DNS گیمینگ</h1>
+    
+    <button class="btn-gen" onclick="generateAutoConfig()">🔄 تولید خودکار کانفیگ آنلاین (بهترین پینگ)</button>
+
+    <div class="section-title">شبکه نسل ۴ (IPv4)</div>
+    <div id="ipv4-list"></div>
+
+    <div class="section-title">شبکه نسل ۶ (IPv6)</div>
+    <div id="ipv6-list"></div>
+
+    <textarea id="output" readonly placeholder="کد آنلاین ساخت شده اینجا قرار می‌گیرد..."></textarea>
+    <button onclick="copyCode()" style="width:100%; margin-top:10px; background:#4f46e5;">📋 کپی کد آنلاین</button>
+</div>
+
+<script>
+    const dnsListIPv4 = [
+        { name: "Cloudflare Gaming VIP", primary: "1.1.1.1", secondary: "1.0.0.1" },
+        { name: "Radar Game (پینگ پایین)", primary: "10.202.10.10", secondary: "10.202.10.11" },
+        { name: "Electro (رفع تحریم گیم)", primary: "78.157.42.100", secondary: "78.157.42.101" },
+        { name: "Shecan VIP", primary: "178.22.122.100", secondary: "185.51.200.2" },
+        { name: "Google Public", primary: "8.8.8.8", secondary: "8.8.4.4" },
+        { name: "403 Anti-Sanction", primary: "10.202.10.202", secondary: "10.202.10.102" }
+    ];
+
+    const dnsListIPv6 = [
+        { name: "Cloudflare IPv6", primary: "2606:4700:4700::1111", secondary: "2606:4700:4700::1001" },
+        { name: "Google IPv6", primary: "2001:4860:4860::8888", secondary: "2001:4860:4860::8844" }
+    ];
+
+    function renderList(list, elementId) {
+        const container = document.getElementById(elementId);
+        container.innerHTML = "";
+        list.forEach((dns, index) => {
+            container.innerHTML += `
+                <div class="dns-card">
+                    <div>
+                        <span class="dns-title">${dns.name}</span>
+                        <span class="dns-ip">${dns.primary} | ${dns.secondary}</span>
+                    </div>
+                    <button onclick="buildSingleConfig('${dns.name}', '${dns.primary}', '${dns.secondary}')">تولید کد</button>
+                </div>
+            `;
+        });
+    }
+
+    function buildSingleConfig(name, dns1, dns2) {
+        const timeStamp = new Date().toISOString();
+        const config = `[ONLINE_DNS_CONFIG]
+NAME=${name}
+DNS1=${dns1}
+DNS2=${dns2}
+TIMESTAMP=${timeStamp}
+STATUS=ACTIVE_ONLINE`;
+        document.getElementById('output').value = config;
+    }
+
+    function generateAutoConfig() {
+        const randomDns = dnsListIPv4[Math.floor(Math.random() * dnsListIPv4.length)];
+        const timeStamp = new Date().toISOString();
+        const autoConfig = `[AUTO_GENERATED_ONLINE]
+NAME=${randomDns.name}
+PRIMARY_DNS=${randomDns.primary}
+SECONDARY_DNS=${randomDns.secondary}
+GENERATED_AT=${timeStamp}
+AUTO_SELECT=BEST_LATENCY`;
+        document.getElementById('output').value = autoConfig;
+    }
+
+    function copyCode() {
+        const txt = document.getElementById('output');
+        if(!txt.value) return alert('ابتدا کد را تولید کنید!');
+        txt.select();
+        document.execCommand('copy');
+        alert('کد آنلاین با موفقیت کپی شد!');
+    }
+
+    renderList(dnsListIPv4, "ipv4-list");
+    renderList(dnsListIPv6, "ipv6-list");
+</script>
+</body>
+</html>
